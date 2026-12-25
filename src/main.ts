@@ -28,8 +28,10 @@ async function bootstrap() {
 	})
 
 	await app.startAllMicroservices()
-	await app.init()
+	await app.listen(9102)
 
-	logger.log(`Notification service is listening on queue "${queue}"`)
+	logger.log(
+		`Notification service is listening on port 9102 for Prometheus metrics`
+	)
 }
 bootstrap()
