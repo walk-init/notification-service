@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+    notification-service:
+        container_name: notification-service
+        image: walkcat/notification-service:dev
+        build:
+            context: .
+            dockerfile: Dockerfile
+        restart: always
+        env_file:
+            - .env.production.local
+        ports:
+            - 50051:50051
+        networks:
+            - walkcat-network
+networks:
+    walkcat-network:
+        external: true
